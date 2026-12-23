@@ -1,26 +1,19 @@
 # Sentinel Log Triage
 
-Security log triage tool for parsing, prioritizing, and investigating suspicious events.
+First-pass triage for auth/syslog-style logs — the checks a SOC analyst runs first, in one command.
 
-## Overview
+## What it flags
+Failed and successful logins by IP and user, invalid-user probing, and sudo commands. It raises alerts for brute-force patterns (5+ / 10+ failures from one IP) and the critical case: failures followed by a successful login from the same IP.
 
-Sentinel Log Triage helps security teams parse logs, prioritize suspicious events, and investigate them efficiently. By surfacing the events that matter most, it reduces noise and speeds up initial triage.
+## How to use
+```bash
+python3 sentinel_log_triage.py auth.log
+python3 sentinel_log_triage.py auth.log --format markdown
+python3 sentinel_log_triage.py auth.log --format json -o report.json
+cat /var/log/auth.log | python3 sentinel_log_triage.py
+```
 
-## What it does
+No dependencies beyond Python 3.
 
-- Parses security logs
-- Prioritizes suspicious events for review
-- Supports investigation of flagged activity
-
-## Status
-
-Initial repository setup. Project source files and usage documentation will be added as the project is published.
-
----
-
-## 🛡️ More projects & skills
-
-Cybersecurity projects, labs & skills — building in public.
-
-- **GitHub:** [@SSatti38](https://github.com/SSatti38)
-- **Portfolio:** [ssatti38.github.io/Salahuddin-Satti-Portfolio-IT](https://ssatti38.github.io/Salahuddin-Satti-Portfolio-IT/)
+More projects & skills: https://github.com/SSatti38
+Portfolio: https://ssatti38.github.io/Salahuddin-Satti-Portfolio-IT/
